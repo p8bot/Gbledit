@@ -1,0 +1,6 @@
+{
+  "name": "RigLab 3D",
+  "description": "Inspector y motor procedural de modelos .glb con Three.js (GLTFLoader/GLTFExporter) para videojuegos 3D",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

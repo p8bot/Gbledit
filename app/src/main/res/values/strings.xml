@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">RigLab 3D</string>
+    <string name="tagline">Preparador .glb · Three.js</string>
+
+    <!-- Actions -->
+    <string name="action_upload_glb">Cargar .glb</string>
+    <string name="action_demo_skinned">Rigged Bot</string>
+    <string name="action_demo_modular">Modular Bot</string>
+    <string name="action_export_json">Exportar JSON</string>
+    <string name="action_export_glb">Exportar .glb</string>
+    <string name="action_copy_json">Copiar JSON</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_play">Reproducir</string>
+    <string name="action_reset_pose">Reset pose</string>
+    <string name="action_reset_camera">Centrar cámara</string>
+    <string name="action_clear_logs">Limpiar</string>
+    <string name="action_toggle_skeleton">Huesos</string>
+    <string name="action_toggle_bbox">Bounds</string>
+    <string name="action_toggle_wireframe">Wire</string>
+    <string name="action_toggle_grid">Grid</string>
+    <string name="action_toggle_axes">Ejes</string>
+
+    <!-- Tabs -->
+    <string name="tab_inspector">Inspector</string>
+    <string name="tab_mapping">Mapeo</string>
+    <string name="tab_animate">Animar</string>
+    <string name="tab_export">Exportar</string>
+    <string name="tab_console">Consola</string>
+
+    <!-- Inspector -->
+    <string name="inspector_status_skinned">Skin / huesos detectados</string>
+    <string name="inspector_status_no_skin">Sin huesos (malla estática / nodos)</string>
+    <string name="inspector_no_bones_hint">Este modelo no tiene skinning. Elige un modo alternativo para probar animaciones:</string>
+    <string name="mode_pivots">Modo Pivotes / Nodos</string>
+    <string name="mode_virtual_skeleton">Esqueleto Virtual de prueba</string>
+    <string name="section_metrics">Métricas de geometría</string>
+    <string name="section_bounding_box">Bounding Box (m)</string>
+    <string name="section_animations">Clips de animación</string>
+    <string name="section_materials">Materiales</string>
+    <string name="section_hierarchy">Estructura de nodos y huesos</string>
+    <string name="label_triangles">Triángulos</string>
+    <string name="label_vertices">Vértices</string>
+    <string name="label_bones">Huesos</string>
+    <string name="label_meshes">Mallas</string>
+    <string name="label_skins">Skins</string>
+    <string name="label_materials_count">Materiales</string>
+    <string name="empty_animations">Sin clips embebidos en el archivo.</string>
+
+    <!-- Mapping -->
+    <string name="mapping_title">Mapeo manual de rig</string>
+    <string name="mapping_subtitle">Asigna cada slot a un hueso o nodo y ajusta offsets en vivo.</string>
+    <string name="mapping_auto_suggest">Auto-sugerir</string>
+    <string name="mapping_clear_all">Limpiar</string>
+    <string name="mapping_slot_unassigned">Sin asignar</string>
+    <string name="mapping_rot_offset">Offset rotación (°)</string>
+    <string name="mapping_pos_offset">Offset posición (m)</string>
+    <string name="mapping_axis_sign">Polaridad de ejes</string>
+
+    <!-- Animation -->
+    <string name="anim_source_procedural">Procedural</string>
+    <string name="anim_source_clip">Clips GLB</string>
+    <string name="anim_speed">Velocidad</string>
+    <string name="anim_amplitude">Amplitud</string>
+    <string name="anim_lean">Inclinación</string>
+    <string name="anim_grapple_title">Objetivo de gancho 3D</string>
+    <string name="anim_grapple_hint">Arrastra la esfera naranja en la escena 3D o ajusta sus coordenadas aquí.</string>
+
+    <!-- Export -->
+    <string name="export_title">Exportación para tu motor</string>
+    <string name="export_json_desc">Descarga el mapeo manual, offsets de rotación/posición, polaridad de ejes y parámetros activos para reutilizarlos en Godot, Unity o Three.js.</string>
+    <string name="export_glb_desc">Empaqueta el modelo actual en formato binario .glb usando GLTFExporter de Three.js.</string>
+    <string name="export_glb_noskin_warn">Aviso: el modelo original no tenía skin compatible. El .glb exportado incluirá jerarquía de nodos/pivotes (y el esqueleto virtual si está activo), pero no pesos de vértice re-pintados.</string>
+
+    <!-- Console -->
+    <string name="console_title">Registro de eventos</string>
+    <string name="console_empty">Sin eventos registrados todavía.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_upload">Subir archivo GLB local</string>
+    <string name="cd_play_pause">Alternar reproducción</string>
+    <string name="cd_reset_camera">Centrar cámara orbital</string>
+    <string name="cd_toggle_panel">Expandir o contraer panel</string>
+</resources>

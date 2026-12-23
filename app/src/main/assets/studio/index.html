@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RigLab 3D Viewport</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport-root">
+    <canvas id="gl-canvas"></canvas>
+
+    <!-- Minimal floating status chip inside 3D viewport -->
+    <div id="hud-top-left" class="hud-chip">
+      <span id="hud-dot" class="status-dot"></span>
+      <span id="hud-model-name">Inicializando…</span>
+    </div>
+
+    <div id="hud-top-right" class="hud-chip hud-mono">
+      <span id="hud-anim-label">IDLE</span>
+      <span class="hud-sep">·</span>
+      <span id="hud-fps">60 FPS</span>
+    </div>
+
+    <div id="grapple-hint" class="hud-hint hidden">
+      Arrastra la esfera naranja para mover el gancho
+    </div>
+
+    <!-- Loading / Error Overlay -->
+    <div id="status-overlay" class="overlay">
+      <div class="overlay-card">
+        <div id="overlay-spinner" class="spinner"></div>
+        <div id="overlay-title" class="overlay-title">Cargando Three.js…</div>
+        <div id="overlay-desc" class="overlay-desc">Preparando GLTFLoader, GLTFExporter y escena PBR</div>
+        <button id="overlay-retry" class="retry-btn hidden" type="button">Reintentar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__riglabLoaded = false;
+    window.addEventListener('error', (ev) => {
+      if (!window.__riglabLoaded && ev.message) {
+        const sp = document.getElementById('overlay-spinner');
+        const t = document.getElementById('overlay-title');
+        const d = document.getElementById('overlay-desc');
+        const rb = document.getElementById('overlay-retry');
+        if (sp) sp.classList.add('hidden');
+        if (t) t.textContent = 'No se pudo cargar Three.js';
+        if (d) d.textContent = 'Verifica la conexión a internet para descargar GLTFLoader y GLTFExporter.';
+        if (rb) {
+          rb.classList.remove('hidden');
+          rb.onclick = () => location.reload();
+        }
+      }
+    }, true);
+    setTimeout(() => {
+      if (!window.__riglabLoaded) {
+        const sp = document.getElementById('overlay-spinner');
+        const t = document.getElementById('overlay-title');
+        const d = document.getElementById('overlay-desc');
+        const rb = document.getElementById('overlay-retry');
+        if (sp) sp.classList.add('hidden');
+        if (t) t.textContent = 'Cargando módulos 3D…';
+        if (d) d.textContent = 'La descarga desde CDN está tardando más de lo normal. Comprueba la red o reintenta.';
+        if (rb) {
+          rb.classList.remove('hidden');
+          rb.onclick = () => location.reload();
+        }
+      }
+    }, 9000);
+  </script>
+  <script type="module" src="./engine.js"></script>
+</body>
+</html>
